@@ -1,6 +1,7 @@
 GIT
-  remote: git://github.com/gregbell/active_admin.git
+  remote: https://github.com/gregbell/active_admin.git
   revision: 6681c18292e64f13db6e4d6a5b3a5c37617cf519
+  ref: 6681c18292e64f13db6e4d6a5b3a5c37617cf519
   specs:
     activeadmin (0.5.0)
       arbre (>= 1.0.1)
@@ -14,6 +15,17 @@ GIT
       meta_search (>= 0.9.2)
       rails (>= 3.0.0)
       sass (>= 3.1.0)
+
+PATH
+  remote: vendor/gems/bcrypt-ruby
+  specs:
+    bcrypt-ruby (3.0.1)
+      bcrypt (>= 3.1)
+
+PATH
+  remote: vendor/gems/rdoc
+  specs:
+    rdoc (3.12)
 
 GEM
   remote: http://rubygems.org/
@@ -49,7 +61,9 @@ GEM
     arbre (1.0.1)
       activesupport (>= 3.0.0)
     arel (3.0.2)
-    bcrypt-ruby (3.0.1)
+    base64 (0.3.0)
+    bcrypt (3.1.22)
+    bigdecimal (4.1.4)
     bourbon (2.1.1)
       sass (>= 3.1)
     builder (3.0.3)
@@ -64,6 +78,7 @@ GEM
       execjs
     coffee-script-source (1.3.3)
     country_select (1.0.1)
+    date (3.7.0)
     devise (2.1.2)
       bcrypt-ruby (~> 3.0)
       orm_adapter (~> 0.1)
@@ -87,7 +102,6 @@ GEM
     jquery-rails (2.1.2)
       railties (>= 3.1.0, < 5.0)
       thor (~> 0.14)
-    json (1.7.5)
     kaminari (0.14.0)
       actionpack (>= 3.0.0)
       activesupport (>= 3.0.0)
@@ -95,6 +109,7 @@ GEM
       i18n (>= 0.4.0)
       mime-types (~> 1.16)
       treetop (~> 1.4.8)
+    matrix (0.4.3)
     meta_search (1.1.3)
       actionpack (~> 3.1)
       activerecord (~> 3.1)
@@ -102,6 +117,15 @@ GEM
       polyamorous (~> 0.5.0)
     mime-types (1.19)
     multi_json (1.3.6)
+    net-imap (0.6.9)
+      date
+      net-protocol
+    net-pop (0.1.2)
+      net-protocol
+    net-protocol (0.4.0)
+      timeout
+    net-smtp (0.5.2)
+      net-protocol
     orm_adapter (0.4.0)
     pdf-reader (1.2.0)
       Ascii85 (~> 1.0.0)
@@ -110,9 +134,11 @@ GEM
     polyamorous (0.5.0)
       activerecord (~> 3.0)
     polyglot (0.3.3)
+    power_assert (3.1.1)
     prawn (0.12.0)
       pdf-reader (>= 0.9.0)
       ttfunk (~> 1.0.2)
+    racc (1.8.1)
     rack (1.4.1)
     rack-cache (1.2)
       rack (>= 0.4)
@@ -136,10 +162,9 @@ GEM
       rdoc (~> 3.4)
       thor (>= 0.14.6, < 2.0)
     rake (0.9.2.2)
-    rdoc (3.12)
-      json (~> 1.4)
     responders (0.9.2)
       railties (~> 3.1)
+    rexml (3.4.7)
     ruby-rc4 (0.1.5)
     sass (3.2.1)
     sass-rails (3.2.5)
@@ -150,9 +175,12 @@ GEM
       hike (~> 1.2)
       rack (~> 1.0)
       tilt (~> 1.1, != 1.3.0)
-    sqlite3 (1.3.6)
+    sqlite3 (1.7.3-x86_64-linux)
+    test-unit (3.8.0)
+      power_assert
     thor (0.16.0)
     tilt (1.3.3)
+    timeout (0.6.1)
     treetop (1.4.10)
       polyglot
       polyglot (>= 0.3.1)
@@ -165,18 +193,33 @@ GEM
       rack (>= 1.0)
 
 PLATFORMS
-  ruby
+  x86_64-linux
 
 DEPENDENCIES
   activeadmin!
+  base64
+  bcrypt (~> 3.1)
+  bcrypt-ruby!
+  bigdecimal
   cancan
   choices
   coffee-rails (~> 3.2.1)
   country_select
   jquery-rails
+  matrix
   meta_search (>= 1.1.0.pre)
+  net-imap
+  net-pop
+  net-smtp
   prawn
+  racc
   rails (= 3.2.8)
+  rdoc!
+  rexml
   sass-rails (~> 3.2.3)
-  sqlite3
+  sqlite3 (~> 1.7)
+  test-unit
   uglifier (>= 1.0.3)
+
+BUNDLED WITH
+  4.0.18
